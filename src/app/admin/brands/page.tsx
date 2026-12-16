@@ -18,7 +18,7 @@ export default function BrandsPage() {
     setName(""); setSlug(""); load();
   }
   async function del(id: string) {
-    if (!confirm("¿Eliminar marca?")) return;
+    if (!confirm("Â¿Eliminar marca?")) return;
     await fetch("/api/admin/brands", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
     load();
   }
@@ -28,7 +28,7 @@ export default function BrandsPage() {
       <div className="space-y-5">
         <div>
           <h2 className="text-xl font-extrabold">Marcas</h2>
-          <p className="text-sm text-slate-500">Marcas de los productos del catálogo.</p>
+          <p className="text-sm text-slate-500">Marcas de los productos del catÃ¡logo.</p>
         </div>
         <div className="rounded-2xl bg-white p-5 shadow-card">
           <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">Nueva marca</h3>

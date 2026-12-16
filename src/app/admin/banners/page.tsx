@@ -28,20 +28,20 @@ export default function BannersPage() {
       <div className="space-y-5">
         <div>
           <h2 className="text-xl font-extrabold">Banners / Carrusel</h2>
-          <p className="text-sm text-slate-500">Imágenes destacadas del Home.</p>
+          <p className="text-sm text-slate-500">ImÃ¡genes destacadas del Home.</p>
         </div>
         <div className="rounded-2xl bg-white p-5 shadow-card">
           <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">Nuevo banner</h3>
           <div className="grid gap-3 sm:grid-cols-4 items-end">
-            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Título" className={inputCls} />
-            <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="Subtítulo" className={inputCls} />
+            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="TÃ­tulo" className={inputCls} />
+            <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="SubtÃ­tulo" className={inputCls} />
             <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="URL de imagen" className={inputCls} />
             <input type="number" value={sort} onChange={(e) => setSort(e.target.value)} placeholder="Orden" className={inputCls} />
             <button onClick={create} className="rounded-xl bg-gradient-to-r from-brand to-red-600 px-4 py-2 font-bold text-white shadow transition hover:opacity-90">Agregar</button>
           </div>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
             <input value={link} onChange={(e) => setLink(e.target.value)} placeholder="Enlace (opcional)" className={inputCls} />
-            <input value={cta} onChange={(e) => setCta(e.target.value)} placeholder="Texto botón" className={inputCls} />
+            <input value={cta} onChange={(e) => setCta(e.target.value)} placeholder="Texto botÃ³n" className={inputCls} />
           </div>
         </div>
         <div className="rounded-2xl bg-white shadow-card overflow-hidden">
@@ -54,7 +54,7 @@ export default function BannersPage() {
                   </div>
                   <div>
                     <div className="text-sm font-medium">{b.title}</div>
-                    <div className="text-xs text-slate-500">{b.subtitle ?? ""} · orden {b.sortOrder}</div>
+                    <div className="text-xs text-slate-500">{b.subtitle ?? ""} Â· orden {b.sortOrder}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">

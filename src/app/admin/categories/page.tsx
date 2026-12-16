@@ -30,7 +30,7 @@ export default function CategoriesPage() {
     setEditing(null); setEn(""); setEs(""); setSs(""); load();
   }
   async function del(id: string) {
-    if (!confirm("¿Eliminar categoría? Los productos de esta categoría quedan sin categoría.")) return;
+    if (!confirm("Â¿Eliminar categorÃ­a? Los productos de esta categorÃ­a quedan sin categorÃ­a.")) return;
     await fetch("/api/admin/categories", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
     load();
   }
@@ -44,14 +44,14 @@ export default function CategoriesPage() {
       <div className="space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-extrabold">Categorías</h2>
-            <p className="text-sm text-slate-500">Organiza el catálogo en categorías.</p>
+            <h2 className="text-xl font-extrabold">CategorÃ­as</h2>
+            <p className="text-sm text-slate-500">Organiza el catÃ¡logo en categorÃ­as.</p>
           </div>
           <Link href="/admin/products/new" className="text-sm font-medium text-brand hover:underline">Ir a productos</Link>
         </div>
 
         <div className="rounded-2xl bg-white p-5 shadow-card">
-          <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">Nueva categoría</h3>
+          <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">Nueva categorÃ­a</h3>
           <div className="grid gap-3 sm:grid-cols-4 items-end">
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nombre" className={inputCls} />
             <input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="slug" className={inputCls} />
@@ -75,7 +75,7 @@ export default function CategoriesPage() {
                   <>
                     <div>
                       <div className="text-sm font-medium">{c.name} <span className="text-xs text-slate-400">/{c.slug}</span></div>
-                      <div className="text-xs text-slate-500">Orden {c.sortOrder} · {c.active ? "Activa" : "Inactiva"}</div>
+                      <div className="text-xs text-slate-500">Orden {c.sortOrder} Â· {c.active ? "Activa" : "Inactiva"}</div>
                     </div>
                     <div className="flex items-center gap-2">
                       <button onClick={() => toggle(c.id, c.active)} className="p-1.5 text-slate-400 hover:text-brand text-xs">{c.active ? "Desactivar" : "Activar"}</button>
@@ -86,7 +86,7 @@ export default function CategoriesPage() {
                 )}
               </div>
             ))}
-            {items.length === 0 && <div className="px-5 py-8 text-center text-sm text-slate-500">No hay categorías.</div>}
+            {items.length === 0 && <div className="px-5 py-8 text-center text-sm text-slate-500">No hay categorÃ­as.</div>}
           </div>
         </div>
       </div>

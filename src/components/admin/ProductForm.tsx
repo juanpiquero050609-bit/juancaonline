@@ -108,7 +108,7 @@ export default function ProductForm({ initial }: { initial?: any }) {
           <LayoutGrid size={16} /> Volver a productos
         </Link>
         <button type="submit" form="product-form" disabled={submitLoading} className="rounded-xl bg-gradient-to-r from-brand to-red-600 px-5 py-2.5 font-bold text-white shadow transition hover:opacity-90 disabled:opacity-60">
-          {submitLoading ? "Guardando…" : "Guardar producto"}
+          {submitLoading ? "GuardandoÂ…" : "Guardar producto"}
         </button>
       </div>
 
@@ -127,7 +127,7 @@ export default function ProductForm({ initial }: { initial?: any }) {
             <input value={form.sku} onChange={(e) => setForm((p) => ({ ...p, sku: e.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand" />
           </div>
           <div>
-            <label className="block text-sm font-bold mb-1.5">Categoría</label>
+            <label className="block text-sm font-bold mb-1.5">CategorÃ­a</label>
             <select value={form.categoryId} onChange={(e) => setForm((p) => ({ ...p, categoryId: e.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand">
               <option value="">Ninguna</option>
               {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -153,7 +153,7 @@ export default function ProductForm({ initial }: { initial?: any }) {
             <input type="number" value={form.stock} onChange={(e) => setForm((p) => ({ ...p, stock: e.target.value }))} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand" />
           </div>
           <div className="lg:col-span-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[["featured", "Destacado"], ["bestSeller", "Más vendido"], ["dealOfDay", "Oferta del día"], ["active", "Activo"]].map(([key, label]) => (
+            {[["featured", "Destacado"], ["bestSeller", "MÃ¡s vendido"], ["dealOfDay", "Oferta del dÃ­a"], ["active", "Activo"]].map(([key, label]) => (
               <label key={key} className="flex items-center gap-2">
                 <input type="checkbox" checked={(form as any)[key]} onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.checked }))} className="w-4 h-4 accent-brand" />
                 <span className="text-sm">{label}</span>
@@ -163,11 +163,11 @@ export default function ProductForm({ initial }: { initial?: any }) {
         </div>
 
         <div>
-          <label className="block text-sm font-bold mb-1.5">Descripción corta</label>
+          <label className="block text-sm font-bold mb-1.5">DescripciÃ³n corta</label>
           <textarea value={form.shortDesc} onChange={(e) => setForm((p) => ({ ...p, shortDesc: e.target.value }))} rows={2} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand" />
         </div>
         <div>
-          <label className="block text-sm font-bold mb-1.5">Descripción completa</label>
+          <label className="block text-sm font-bold mb-1.5">DescripciÃ³n completa</label>
           <textarea value={form.description} onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))} rows={4} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand" />
         </div>
         <div>
@@ -180,21 +180,21 @@ export default function ProductForm({ initial }: { initial?: any }) {
         <div>
           <div className="flex items-center justify-between mb-3">
             <label className="text-sm font-bold">Variantes (talla/color/stock/precio)</label>
-            <button type="button" onClick={addVariant} className="text-xs font-semibold text-brand hover:underline flex items-center gap-1"><Plus size={14} /> Añadir variante</button>
+            <button type="button" onClick={addVariant} className="text-xs font-semibold text-brand hover:underline flex items-center gap-1"><Plus size={14} /> AÃ±adir variante</button>
           </div>
           <div className="grid gap-3">
             {variants.map((v) => (
               <div key={v.id} className="grid grid-cols-1 sm:grid-cols-7 gap-3 items-end">
-                <input value={v.label} onChange={(e) => setVariants(variants.map((x) => x.id === v.id ? { ...x, label: e.target.value } : x))} placeholder="Negro · M" className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
+                <input value={v.label} onChange={(e) => setVariants(variants.map((x) => x.id === v.id ? { ...x, label: e.target.value } : x))} placeholder="Negro Â· M" className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
                 <input value={v.color} onChange={(e) => setVariants(variants.map((x) => x.id === v.id ? { ...x, color: e.target.value } : x))} placeholder="Color" className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
                 <input value={v.size} onChange={(e) => setVariants(variants.map((x) => x.id === v.id ? { ...x, size: e.target.value } : x))} placeholder="Talla" className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
-                <input type="number" value={v.priceCents} onChange={(e) => setVariants(variants.map((x) => x.id === v.id ? { ...x, priceCents: e.target.value } : x))} placeholder="Precio ¢" className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
+                <input type="number" value={v.priceCents} onChange={(e) => setVariants(variants.map((x) => x.id === v.id ? { ...x, priceCents: e.target.value } : x))} placeholder="Precio Â¢" className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
                 <input type="number" value={v.stock} onChange={(e) => setVariants(variants.map((x) => x.id === v.id ? { ...x, stock: e.target.value } : x))} placeholder="Stock" className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
                 <input value={v.sku} onChange={(e) => setVariants(variants.map((x) => x.id === v.id ? { ...x, sku: e.target.value } : x))} placeholder="SKU" className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
                 <button type="button" onClick={() => removeVariant(v.id)} className="p-1.5 text-red-500 hover:bg-red-50 rounded"><Trash2 size={16} /></button>
               </div>
             ))}
-            {variants.length === 0 && <p className="text-xs text-slate-400">Opcional: deja vacío si no usas variantes.</p>}
+            {variants.length === 0 && <p className="text-xs text-slate-400">Opcional: deja vacÃ­o si no usas variantes.</p>}
           </div>
         </div>
       </form>

@@ -64,7 +64,7 @@ export default function ProductsPage() {
   }
 
   async function remove(id: string) {
-    if (!confirm("¿Eliminar este producto? Esta acción no se deshace.")) return;
+    if (!confirm("Â¿Eliminar este producto? Esta acciÃ³n no se deshace.")) return;
     setLoading(true);
     try {
       const res = await fetch(`/api/admin/products/${id}`, { method: "DELETE" });
@@ -78,8 +78,8 @@ export default function ProductsPage() {
 
   const columns: Column<PRow>[] = [
     { key: "name", label: "Producto", render: (_, r) => <Link href={`/producto/${r.slug}`} target="_blank" rel="noopener noreferrer" className="font-medium text-brand hover:underline">{r.name}</Link> },
-    { key: "category", label: "Categoría", render: (_, r) => r.category?.name ?? "—" },
-    { key: "brand", label: "Marca", render: (_, r) => r.brand?.name ?? "—" },
+    { key: "category", label: "CategorÃ­a", render: (_, r) => r.category?.name ?? "Â—" },
+    { key: "brand", label: "Marca", render: (_, r) => r.brand?.name ?? "Â—" },
     { key: "priceCents", label: "Precio", render: (_, r) => formatPrice(r.priceCents) },
     { key: "stock", label: "Stock", render: (_, r) => (r.stock <= 0 ? <span className="text-red-600 font-bold">Agotado</span> : String(r.stock)) },
     { key: "active", label: "Estado", render: (_, r) => (r.active ? <span className="text-emerald-600 font-semibold">Activo</span> : <span className="text-red-600 font-semibold">Inactivo</span>) },
@@ -103,7 +103,7 @@ export default function ProductsPage() {
       <div className="flex items-center justify-between gap-3 mb-5">
         <div>
           <h2 className="text-xl font-extrabold">Productos</h2>
-          <p className="text-sm text-slate-500">Catálogo, precios, stock y ofertas.</p>
+          <p className="text-sm text-slate-500">CatÃ¡logo, precios, stock y ofertas.</p>
         </div>
         <Link href="/admin/products/new" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-red-600 px-4 py-2.5 text-sm font-bold text-white shadow transition hover:opacity-90">
           <Plus size={17} /> Nuevo producto
@@ -111,7 +111,7 @@ export default function ProductsPage() {
       </div>
 
       <div className="flex items-center gap-2 mb-4">
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar producto…" className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-brand w-64" />
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar productoÂ…" className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-brand w-64" />
         <button onClick={load} disabled={loading} className="p-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-50" title="Refrescar">
           <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
         </button>

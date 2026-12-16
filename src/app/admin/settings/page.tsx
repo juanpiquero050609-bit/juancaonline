@@ -10,11 +10,11 @@ export default function SettingsPage() {
   const [val, setVal] = useState("");
 
   const defaults = [
-    { key: "whatsapp_number", label: "Número de WhatsApp", hint: "Solo dígitos, ej. 5359705886" },
+    { key: "whatsapp_number", label: "NÃºmero de WhatsApp", hint: "Solo dÃ­gitos, ej. 5359705886" },
     { key: "currency", label: "Moneda", hint: "ej. USD, EUR, CUP" },
     { key: "welcome_message", label: "Mensaje de bienvenida", hint: "Se muestra en el Home" },
     { key: "payment_instructions", label: "Instrucciones de pago", hint: "Se muestra al cliente al finalizar" },
-    { key: "shipping_cents", label: "Envío (centavos)", hint: "Costo fijo de envío, ej. 0" },
+    { key: "shipping_cents", label: "EnvÃ­o (centavos)", hint: "Costo fijo de envÃ­o, ej. 0" },
   ];
 
   useEffect(() => { load(); }, []);
@@ -30,7 +30,7 @@ export default function SettingsPage() {
       <div className="space-y-5">
         <div>
           <h2 className="text-xl font-extrabold">Ajustes de la tienda</h2>
-          <p className="text-sm text-slate-500">Edita estos valores sin tocar el código. Se reflejan en el sitio y en los mensajes de WhatsApp.</p>
+          <p className="text-sm text-slate-500">Edita estos valores sin tocar el cÃ³digo. Se reflejan en el sitio y en los mensajes de WhatsApp.</p>
         </div>
         <div className="rounded-2xl bg-white p-5 shadow-card">
           <div className="divide-y divide-slate-100">
@@ -39,7 +39,7 @@ export default function SettingsPage() {
                 <div>
                   <div className="text-sm font-medium">{d.label}</div>
                   <div className="text-xs text-slate-500">{d.hint}</div>
-                  <div className="text-xs text-slate-400 mt-1">{get(d.key) || "—"}</div>
+                  <div className="text-xs text-slate-400 mt-1">{get(d.key) || "Â—"}</div>
                 </div>
                 <div className="flex items-center gap-3">
                   {editing === d.key ? (
@@ -57,13 +57,13 @@ export default function SettingsPage() {
           </div>
         </div>
         <div className="rounded-2xl bg-white p-5 shadow-card">
-          <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">¿Cómo se usa?</h3>
+          <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">Â¿CÃ³mo se usa?</h3>
           <ul className="space-y-1 text-sm text-slate-600 leading-relaxed">
-            <li>• <strong>whatsapp_number:</strong> Se usa en el botón flotante, en &quot;Preguntar por este producto&quot; y en los mensajes de pedido.</li>
-            <li>• <strong>currency:</strong> Moneda que se muestra en precios y totales.</li>
-            <li>• <strong>welcome_message:</strong> Banner de bienvenida en el Home.</li>
-            <li>• <strong>payment_instructions:</strong> Se muestra al cliente al finalizar el pedido (transferencia, efectivo, etc.).</li>
-            <li>• <strong>shipping_cents:</strong> Costo fijo de envío sumado al total del pedido.</li>
+            <li>Â• <strong>whatsapp_number:</strong> Se usa en el botÃ³n flotante, en &quot;Preguntar por este producto&quot; y en los mensajes de pedido.</li>
+            <li>Â• <strong>currency:</strong> Moneda que se muestra en precios y totales.</li>
+            <li>Â• <strong>welcome_message:</strong> Banner de bienvenida en el Home.</li>
+            <li>Â• <strong>payment_instructions:</strong> Se muestra al cliente al finalizar el pedido (transferencia, efectivo, etc.).</li>
+            <li>Â• <strong>shipping_cents:</strong> Costo fijo de envÃ­o sumado al total del pedido.</li>
           </ul>
         </div>
       </div>

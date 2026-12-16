@@ -15,7 +15,7 @@ export default function ReviewsPage() {
     setItems(items.map((i) => i.id === id ? { ...i, approved: !cur } : i));
   }
   async function del(id: string) {
-    if (!confirm("¿Eliminar reseña?")) return;
+    if (!confirm("Â¿Eliminar reseÃ±a?")) return;
     await fetch("/api/admin/reviews", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
     setItems(items.filter((i) => i.id !== id));
   }
@@ -26,7 +26,7 @@ export default function ReviewsPage() {
     <AdminLayout>
       <div className="space-y-5">
         <div>
-          <h2 className="text-xl font-extrabold">Reseñas</h2>
+          <h2 className="text-xl font-extrabold">ReseÃ±as</h2>
           <p className="text-sm text-slate-500">Modera las valoraciones de los productos antes de publicarlas.</p>
         </div>
         <div className="rounded-2xl bg-white shadow-card overflow-hidden">
@@ -38,7 +38,7 @@ export default function ReviewsPage() {
                     <span className="text-amber-500 font-bold text-sm">{stars(r.rating)}</span>
                     <span className="text-xs text-slate-400 ml-auto">{r.author}</span>
                   </div>
-                  <div className="text-sm font-medium mt-1">{r.title ?? "(sin título)"}</div>
+                  <div className="text-sm font-medium mt-1">{r.title ?? "(sin tÃ­tulo)"}</div>
                   <div className="text-sm text-slate-600 mt-1 line-clamp-2">{r.comment}</div>
                   <div className="text-xs text-slate-400 mt-2">{r.product?.name}</div>
                 </div>
@@ -51,7 +51,7 @@ export default function ReviewsPage() {
                 </div>
               </div>
             ))}
-            {items.length === 0 && <div className="px-5 py-8 text-center text-sm text-slate-500">No hay reseñas.</div>}
+            {items.length === 0 && <div className="px-5 py-8 text-center text-sm text-slate-500">No hay reseÃ±as.</div>}
           </div>
         </div>
       </div>

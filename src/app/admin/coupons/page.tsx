@@ -26,12 +26,12 @@ export default function CouponsPage() {
       <div className="space-y-5">
         <div>
           <h2 className="text-xl font-extrabold">Cupones de descuento</h2>
-          <p className="text-sm text-slate-500">Códigos de descuento por porcentaje o monto fijo.</p>
+          <p className="text-sm text-slate-500">CÃ³digos de descuento por porcentaje o monto fijo.</p>
         </div>
         <div className="rounded-2xl bg-white p-5 shadow-card">
-          <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">Nuevo cupón</h3>
+          <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">Nuevo cupÃ³n</h3>
           <div className="grid gap-3 sm:grid-cols-5 items-end">
-            <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Código (BIENVENIDA10)" className={`${inputCls} uppercase`} />
+            <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="CÃ³digo (BIENVENIDA10)" className={`${inputCls} uppercase`} />
             <input type="number" value={pct} onChange={(e) => setPct(e.target.value)} placeholder="% desc." className={inputCls} />
             <input type="number" value={amt} onChange={(e) => setAmt(e.target.value)} placeholder="Monto $" className={inputCls} />
             <input type="date" value={exp} onChange={(e) => setExp(e.target.value)} className={inputCls} />
@@ -45,7 +45,7 @@ export default function CouponsPage() {
               <div key={c.id} className="px-5 py-4 flex items-center justify-between group hover:bg-slate-50/50">
                 <div>
                   <div className="text-sm font-bold">{c.code}</div>
-                  <div className="text-xs text-slate-500">{c.percentOff > 0 ? `-${c.percentOff}%` : `-$${(c.amountOffCents / 100).toFixed(2)}`} · {c.active ? "Activo" : "Inactivo"}{c.expiresAt ? ` · vence ${new Date(c.expiresAt).toLocaleDateString("es-ES")}` : ""}</div>
+                  <div className="text-xs text-slate-500">{c.percentOff > 0 ? `-${c.percentOff}%` : `-$${(c.amountOffCents / 100).toFixed(2)}`} Â· {c.active ? "Activo" : "Inactivo"}{c.expiresAt ? ` Â· vence ${new Date(c.expiresAt).toLocaleDateString("es-ES")}` : ""}</div>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${c.active ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-red-50 text-red-700 border border-red-200"}`}>{c.active ? "Activo" : "Inactivo"}</span>

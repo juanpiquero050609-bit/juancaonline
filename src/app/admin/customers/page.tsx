@@ -26,7 +26,7 @@ export default function CustomersPage() {
                 <tr>
                   <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Cliente</th>
                   <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Correo</th>
-                  <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Teléfono</th>
+                  <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500">TelÃ©fono</th>
                   <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 text-right">Pedidos</th>
                   <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Desde</th>
                 </tr>
@@ -36,7 +36,7 @@ export default function CustomersPage() {
                   <tr key={u.id} className="hover:bg-slate-50/50 transition">
                     <td className="px-4 py-3 text-sm text-slate-600">{u.name}</td>
                     <td className="px-4 py-3 text-sm text-slate-600">{u.email}</td>
-                    <td className="px-4 py-3 text-sm text-slate-600">{u.phone ?? "—"}</td>
+                    <td className="px-4 py-3 text-sm text-slate-600">{u.phone ?? "Â—"}</td>
                     <td className="px-4 py-3 text-sm font-medium text-right">{u._count.orders}</td>
                     <td className="px-4 py-3 text-sm text-slate-600">{new Date(u.createdAt).toLocaleDateString("es-ES")}</td>
                   </tr>
