@@ -1,0 +1,201 @@
+// JuanCarlitos Online · Esquema de base de datos (Prisma)
+// Precios SIEMPRE en centavos enteros (priceCents) para evitar errores de coma flotante.
+// Al pasar a PostgreSQL en producción: cambia provider a "postgresql" y DATABASE_URL (ver .env.example / README).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // ← "postgresql" en producción (Supabase/Railway)
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String?
+  image        String?
+  phone        String?
+  // Rol: CUSTOMER | EDITOR | ADMIN
+  role         String   @default("CUSTOMER")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  orders       Order[]
+  reviews      Review[]
+  wishlist     WishlistItem[]
+  addresses    Address[]
+}
+
+model Address {
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label   String @default("Casa")
+  detail  String
+  city    String @default("")
+  notes   String?
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  icon        String?
+  sortOrder   Int       @default(0)
+  active      Boolean   @default(true)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Brand {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  slug     String    @unique
+  products Product[]
+}
+
+model Product {
+  id            String            @id @default(cuid())
+  name          String
+  slug          String            @unique
+  sku           String?
+  shortDesc     String?
+  description   String?
+  specs         String? // JSON serializado: {"Material":"...","Peso":"..."}
+  priceCents    Int
+  compareAtCents Int?
+  categoryId    String
+  category      Category          @relation(fields: [categoryId], references: [id])
+  brandId       String?
+  brand         Brand?            @relation(fields: [brandId], references: [id])
+  images        ProductImage[]
+  variants      ProductVariant[]
+  reviews       Review[]
+  orderItems    OrderItem[]
+  wishlist      WishlistItem[]
+  stock         Int               @default(0) // stock base si no hay variantes con stock propio
+  soldCount     Int               @default(0)
+  rating        Float             @default(0)
+  reviewCount   Int               @default(0)
+  featured      Boolean           @default(false) // "Recomendados"
+  bestSeller    Boolean           @default(false) // "Más vendidos"
+  dealOfDay     Boolean           @default(false) // "Ofertas del día"
+  active        Boolean           @default(true)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  sortOrder Int     @default(0)
+}
+
+model ProductVariant {
+  id        String      @id @default(cuid())
+  productId String
+  product   Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  label     String // ej. "Negro · M"
+  color     String?
+  size      String?
+  priceCents Int?
+  stock     Int         @default(0)
+  sku       String?
+  orderItems OrderItem[]
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  author    String
+  rating    Int // 1..5
+  title     String?
+  comment   String
+  approved  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+// Estados: PENDIENTE_PAGO | PAGADO | EN_PREPARACION | ENVIADO | ENTREGADO | CANCELADO
+model Order {
+  id             String      @id @default(cuid())
+  orderNumber    Int         @unique // número visible #1024 (autoincremental en servidor)
+  customerName   String
+  customerPhone  String
+  customerEmail  String?
+  deliveryAddress String
+  notes          String?
+  status         String      @default("PENDIENTE_PAGO")
+  subtotalCents  Int
+  shippingCents  Int         @default(0)
+  discountCents  Int         @default(0)
+  couponCode     String?
+  totalCents     Int
+  currency       String      @default("USD")
+  userId         String?
+  user           User?       @relation(fields: [userId], references: [id])
+  items          OrderItem[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model OrderItem {
+  id           String          @id @default(cuid())
+  orderId      String
+  order        Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product         @relation(fields: [productId], references: [id])
+  variantId    String?
+  variant      ProductVariant? @relation(fields: [variantId], references: [id])
+  name         String // snapshot al momento de la compra
+  variantLabel String?
+  unitPriceCents Int
+  quantity     Int
+}
+
+model Coupon {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  percentOff   Int      @default(0)
+  amountOffCents Int    @default(0)
+  active       Boolean  @default(true)
+  expiresAt    DateTime?
+  createdAt    DateTime @default(now())
+}
+
+model Banner {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String?
+  image     String
+  linkUrl   String?
+  ctaLabel  String?
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+}
+
+// Configuración editable desde /admin sin tocar código: clave/valor (ambos texto)
+model Setting {
+  key   String @id
+  value String
+}
