@@ -7,7 +7,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite" // ← "postgresql" en producción (Supabase/Railway)
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
